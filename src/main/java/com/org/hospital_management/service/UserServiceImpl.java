@@ -2,6 +2,7 @@ package com.org.hospital_management.service;
 
 import com.org.hospital_management.dto.RegisterRequestDto;
 import com.org.hospital_management.entity.User;
+import com.org.hospital_management.exception.EmailAlreadyExistsException;
 import com.org.hospital_management.repository.UserRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -22,7 +23,7 @@ public class UserServiceImpl implements UserService {
     public void register(RegisterRequestDto request){
 
         if(userRepository.existsByEmail(request.getEmail()))
-            throw new RuntimeException("Email already exists");
+            throw new EmailAlreadyExistsException("Email already exists");
 
         User user = new User();
         user.setName(request.getName());
