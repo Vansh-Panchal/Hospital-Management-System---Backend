@@ -1,7 +1,7 @@
 package com.org.hospital_management.service;
 
-import com.org.hospital_management.dto.LoginRequest;
-import com.org.hospital_management.dto.LoginResponse;
+import com.org.hospital_management.auth.dto.LoginRequest;
+import com.org.hospital_management.auth.dto.LoginResponse;
 import com.org.hospital_management.security.JwtService;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;

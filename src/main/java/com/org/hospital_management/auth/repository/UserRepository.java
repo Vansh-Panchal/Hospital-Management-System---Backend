@@ -1,6 +1,6 @@
 package com.org.hospital_management.repository;
 
-import com.org.hospital_management.entity.User;
+import com.org.hospital_management.auth.entity.User;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
