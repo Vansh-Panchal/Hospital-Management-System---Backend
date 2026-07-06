@@ -1,4 +1,4 @@
-package com.org.hospital_management.service;
+package com.org.hospital_management.auth.service;
 
 import com.org.hospital_management.auth.dto.LoginRequest;
 import com.org.hospital_management.auth.dto.LoginResponse;
@@ -11,7 +11,7 @@ import org.springframework.stereotype.Service;
 
 
 @Service
-public class AuthenticationServiceImpl {
+public class AuthenticationServiceImpl implements AuthenticationService{
 
     private final AuthenticationManager authenticationManager;
     private final UserDetailsService userDetailsService;

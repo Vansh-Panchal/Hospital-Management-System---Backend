@@ -1,4 +1,4 @@
-package com.org.hospital_management.service;
+package com.org.hospital_management.auth.service;
 
 import com.org.hospital_management.auth.dto.RegisterRequestDto;
 import org.springframework.stereotype.Service;

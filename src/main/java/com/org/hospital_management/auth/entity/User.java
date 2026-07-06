@@ -1,4 +1,4 @@
-package com.org.hospital_management.entity;
+package com.org.hospital_management.auth.entity;
 
 import jakarta.persistence.*;
 

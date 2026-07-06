@@ -1,6 +1,6 @@
-package com.org.hospital_management.dto;
+package com.org.hospital_management.auth.dto;
 
-import com.org.hospital_management.entity.Role;
+import com.org.hospital_management.auth.entity.Role;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotNull;
 

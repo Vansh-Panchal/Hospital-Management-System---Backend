@@ -1,10 +1,10 @@
-package com.org.hospital_management.controller;
+package com.org.hospital_management.auth.controller;
 
-import com.org.hospital_management.dto.LoginRequest;
-import com.org.hospital_management.dto.LoginResponse;
-import com.org.hospital_management.dto.RegisterRequestDto;
-import com.org.hospital_management.service.AuthenticationService;
-import com.org.hospital_management.service.UserService;
+import com.org.hospital_management.auth.dto.LoginRequest;
+import com.org.hospital_management.auth.dto.LoginResponse;
+import com.org.hospital_management.auth.dto.RegisterRequestDto;
+import com.org.hospital_management.auth.service.AuthenticationService;
+import com.org.hospital_management.auth.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;

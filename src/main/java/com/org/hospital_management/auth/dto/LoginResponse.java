@@ -1,4 +1,4 @@
-package com.org.hospital_management.dto;
+package com.org.hospital_management.auth.dto;
 
 public class LoginResponse {
 

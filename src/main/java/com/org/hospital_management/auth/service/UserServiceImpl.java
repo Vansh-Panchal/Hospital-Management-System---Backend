@@ -1,9 +1,9 @@
-package com.org.hospital_management.service;
+package com.org.hospital_management.auth.service;
 
 import com.org.hospital_management.auth.dto.RegisterRequestDto;
 import com.org.hospital_management.auth.entity.User;
 import com.org.hospital_management.exception.EmailAlreadyExistsException;
-import com.org.hospital_management.repository.UserRepository;
+import com.org.hospital_management.auth.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 

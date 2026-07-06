@@ -1,8 +1,8 @@
 package com.org.hospital_management.security;
 
-import com.org.hospital_management.entity.User;
+import com.org.hospital_management.auth.entity.User;
 import com.org.hospital_management.exception.UserNotFoundException;
-import com.org.hospital_management.repository.UserRepository;
+import com.org.hospital_management.auth.repository.UserRepository;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -10,7 +10,6 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-import java.util.Collections;
 import java.util.List;
 
 @Service
