@@ -5,6 +5,7 @@ import com.org.hospital_management.patient.dto.PatientResponse;
 import com.org.hospital_management.patient.service.PatientService;
 import jakarta.validation.Valid;
 import org.apache.coyote.Response;
+import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -34,9 +35,14 @@ public class PatientController {
 
     @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR', 'RECEPTIONIST')")
     @GetMapping
-    public ResponseEntity<List<PatientResponse>> getAllPatient()
+    public ResponseEntity<Page<PatientResponse>> getAllPatient(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size,
+            @RequestParam(defaultValue = "id") String sortBy,
+            @RequestParam(defaultValue = "asc") String direction
+    )
     {
-        return ResponseEntity.ok(patientService.getAllPatients());
+        return ResponseEntity.ok(patientService.getAllPatients(page,size,sortBy,direction));
     }
 
     @PreAuthorize("hasAnyRole('ADMIN', 'DOCTOR', 'RECEPTIONIST')")
@@ -63,4 +69,25 @@ public class PatientController {
         return  ResponseEntity.ok("Patient Deleted Successfully");
     }
 
+    //search
+    @GetMapping("/search/name")
+    public ResponseEntity<List<PatientResponse>> searchByName(
+            @RequestParam String name)
+    {
+        return ResponseEntity.ok(patientService.searchByName(name));
+    }
+
+    @GetMapping("/search/phone")
+    public ResponseEntity<PatientResponse> searchByPhone(
+            @RequestParam String phone)
+    {
+        return ResponseEntity.ok(patientService.searchByPhone(phone));
+    }
+
+    @GetMapping("/search/email")
+    public ResponseEntity<PatientResponse> searchByEmail(
+            @RequestParam String email)
+    {
+        return ResponseEntity.ok(patientService.searchByEmail(email));
+    }
 }

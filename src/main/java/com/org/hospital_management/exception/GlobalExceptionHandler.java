@@ -94,4 +94,14 @@ public class GlobalExceptionHandler {
 
         return new ResponseEntity<>(error, HttpStatus.NOT_FOUND);
     }
+    @ExceptionHandler(DepartmentAlreadyExistsException.class)
+    public ResponseEntity<ErrorResponse> handleDepartmentAlreadyExists(
+            DepartmentAlreadyExistsException ex, HttpServletRequest request)
+    {
+        return new ResponseEntity<>(buildErrorResponse(
+                HttpStatus.CONFLICT,
+                ex.getMessage(),
+                request),
+                HttpStatus.CONFLICT);
+    }
 }
