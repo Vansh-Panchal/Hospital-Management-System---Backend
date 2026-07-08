@@ -16,4 +16,5 @@ public interface DoctorRepository extends JpaRepository<Doctor,Long> {
 
     Page<Doctor> findByFirstNameContainingIgnoreCase(String firstName , Pageable pageable);
     Page<Doctor> findBySpecializationContainingIgnoreCase(String specialization, Pageable pageable);
+    Page<Doctor> findByDepartment_DepartmentNameContainingIgnoreCase(String departmentName, Pageable pageable);
 }

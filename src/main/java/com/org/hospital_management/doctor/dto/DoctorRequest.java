@@ -1,28 +1,29 @@
 package com.org.hospital_management.doctor.dto;
 
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.Min;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Positive;
+import jakarta.validation.constraints.*;
 
 public class DoctorRequest {
     @NotBlank(message = "First Name is required")
     private String firstName;
     private String lastName;
     @NotBlank(message = "Email is required")
-    @Email
+    @Email(message = "Invalid Email")
     private String email;
     @NotBlank(message = "Phone number is required")
+    @Pattern(regexp = "^[0-9]{10}$",message = "Invalid Phone")
     private String phone;
     @NotBlank(message = "Specialization is required")
     private String specialization;
     @NotBlank(message = "Qualification is required")
     private String qualification;
-    @Min(0)
+    @Min(value = 0,message = "Experience can not be negative")
     private Integer experience;
-    @Positive
+    @Positive(message = "Consultant Fees must be greater than 0")
+    @NotNull(message = "Consultant Fees is required")
     private Double consultantFees;
-    private boolean available;
+    @NotNull(message = "Department is required")
+    private Long departmentId;
+    private Boolean available;
 
     public String getFirstName() {
         return firstName;
@@ -86,6 +87,14 @@ public class DoctorRequest {
 
     public void setConsultantFees(Double consultantFees) {
         this.consultantFees = consultantFees;
+    }
+
+    public Long getDepartmentId() {
+        return departmentId;
+    }
+
+    public void setDepartmentId(Long departmentId) {
+        this.departmentId = departmentId;
     }
 
     public boolean isAvailable() {

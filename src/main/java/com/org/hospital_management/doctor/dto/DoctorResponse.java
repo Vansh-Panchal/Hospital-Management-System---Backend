@@ -24,6 +24,8 @@ public class DoctorResponse {
 
     private Double consultantFees;
     private boolean available;
+    private Long departmentId;
+    private String departmentName;
 
     public Long getId() {
         return id;
@@ -103,5 +105,21 @@ public class DoctorResponse {
 
     public void setAvailable(boolean available) {
         this.available = available;
+    }
+
+    public Long getDepartmentId() {
+        return departmentId;
+    }
+
+    public void setDepartmentId(Long departmentId) {
+        this.departmentId = departmentId;
+    }
+
+    public String getDepartmentName() {
+        return departmentName;
+    }
+
+    public void setDepartmentName(String departmentName) {
+        this.departmentName = departmentName;
     }
 }

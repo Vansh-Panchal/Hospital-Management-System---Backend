@@ -104,4 +104,14 @@ public class GlobalExceptionHandler {
                 request),
                 HttpStatus.CONFLICT);
     }
+
+    public ResponseEntity<ErrorResponse> handleDoctorAlreadyExists(
+            DoctorAlreadyExistsException ex, HttpServletRequest request)
+    {
+        return new ResponseEntity<>(buildErrorResponse(
+                HttpStatus.CONFLICT,
+                ex.getMessage(),
+                request),
+                HttpStatus.CONFLICT);
+    }
 }

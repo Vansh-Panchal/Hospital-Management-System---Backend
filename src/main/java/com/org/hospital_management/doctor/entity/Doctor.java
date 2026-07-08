@@ -1,5 +1,6 @@
 package com.org.hospital_management.doctor.entity;
 
+import com.org.hospital_management.Department.entity.Department;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -27,6 +28,9 @@ public class Doctor {
     private Integer experience;
     @Column(nullable = false)
     private Double consultantFees;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "department_id",nullable = false)
+    private Department department;
 
     private boolean avaliable = true;
 
@@ -136,6 +140,15 @@ public class Doctor {
 
     public void setConsultantFees(Double consultantFees) {
         this.consultantFees = consultantFees;
+    }
+
+
+    public Department getDepartment() {
+        return department;
+    }
+
+    public void setDepartment(Department department) {
+        this.department = department;
     }
 
     public boolean isAvaliable() {

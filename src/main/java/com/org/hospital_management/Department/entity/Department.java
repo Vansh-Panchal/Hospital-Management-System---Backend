@@ -1,8 +1,11 @@
 package com.org.hospital_management.Department.entity;
 
+import com.org.hospital_management.doctor.entity.Doctor;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "department")
@@ -16,6 +19,8 @@ public class Department {
     private String description;
     @Column(nullable = false)
     private Boolean active = true;
+    @OneToMany(mappedBy = "department",cascade = CascadeType.ALL,fetch = FetchType.LAZY)
+    private List<Doctor> doctors = new ArrayList<>();
 
     private LocalDateTime createdAt;
 
@@ -81,6 +86,14 @@ public class Department {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+
+    public List<Doctor> getDoctors() {
+        return doctors;
+    }
+
+    public void setDoctors(List<Doctor> doctors) {
+        this.doctors = doctors;
     }
 
     public LocalDateTime getCreatedAt() {

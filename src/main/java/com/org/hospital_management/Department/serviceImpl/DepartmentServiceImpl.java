@@ -79,6 +79,9 @@ public class DepartmentServiceImpl implements DepartmentService {
 
     @Override
     public void deleteDepartment(Long id) {
+        Department department = departmentRepository.findById(id).orElseThrow(() ->
+                new ResourceNotFoundException("Department Not found with id : "+id));
 
+        departmentRepository.delete(department);
     }
 }
