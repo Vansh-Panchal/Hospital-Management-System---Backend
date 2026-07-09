@@ -57,10 +57,12 @@ com.example.hospital
 │   │      PatientRepository
 │   │
 │   └── service
-│          PatientService
-│
-│          impl
-│               PatientServiceImpl
+│   │       PatientService
+│   │
+│   └── serviceImpl
+│          PatientServiceImpl
+│          
+│ 
 ```
 
 ---

@@ -64,10 +64,12 @@ com.example.hospital
 │   │      DepartmentRepository
 │   │
 │   └── service
-│          DepartmentService
-│
-│          impl
-│               DepartmentServiceImpl
+│   │       DepartmentService
+│   │
+│   └── serviceImpl
+│          DepartmentServiceImpl
+│          
+│ 
 ```
 
 ---

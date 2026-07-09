@@ -1,11 +1,14 @@
 package com.org.hospital_management.patient.entity;
 
+import com.org.hospital_management.Appointment.entity.Appointment;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import org.springframework.beans.factory.annotation.Value;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "patient")
@@ -31,6 +34,12 @@ public class Patient {
     private String address;
 
     private String emergencyContact;
+    @OneToMany(
+            mappedBy = "patient",
+            cascade = CascadeType.ALL,
+            fetch = FetchType.LAZY
+    )
+    private List<Appointment> appointments = new ArrayList<>();
     @Column(nullable = false, updatable = false)
     private LocalDateTime createdAt;
 
@@ -50,9 +59,10 @@ public class Patient {
     public Patient() {
     }
 
-    public Patient(long id, String firstName, String lastName, String email,
-                   LocalDate dateOfBirth, String bloodGroup, String gender, String phone,
-                   String address, String emergencyContact, LocalDateTime createdAt, LocalDateTime updatedAt) {
+    public Patient(long id, String firstName, String lastName, String email, LocalDate dateOfBirth,
+                   String bloodGroup, String gender, String phone, String address,
+                   String emergencyContact, List<Appointment> appointments, LocalDateTime createdAt,
+                   LocalDateTime updatedAt) {
         this.id = id;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -63,6 +73,7 @@ public class Patient {
         this.phone = phone;
         this.address = address;
         this.emergencyContact = emergencyContact;
+        this.appointments = appointments;
         this.createdAt = createdAt;
         this.updatedAt = updatedAt;
     }
@@ -145,6 +156,14 @@ public class Patient {
 
     public void setEmergencyContact(String emergencyContact) {
         this.emergencyContact = emergencyContact;
+    }
+
+    public List<Appointment> getAppointments() {
+        return appointments;
+    }
+
+    public void setAppointments(List<Appointment> appointments) {
+        this.appointments = appointments;
     }
 
     public LocalDateTime getCreatedAt() {

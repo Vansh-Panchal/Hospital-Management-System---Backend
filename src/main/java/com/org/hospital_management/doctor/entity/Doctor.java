@@ -1,9 +1,12 @@
 package com.org.hospital_management.doctor.entity;
 
+import com.org.hospital_management.Appointment.entity.Appointment;
 import com.org.hospital_management.Department.entity.Department;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "doctor")
@@ -31,6 +34,12 @@ public class Doctor {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "department_id",nullable = false)
     private Department department;
+    @OneToMany(
+            mappedBy = "doctor",
+            cascade = CascadeType.ALL,
+            fetch = FetchType.LAZY
+    )
+    private List<Appointment> appointments = new ArrayList<>();
 
     private boolean avaliable = true;
 
