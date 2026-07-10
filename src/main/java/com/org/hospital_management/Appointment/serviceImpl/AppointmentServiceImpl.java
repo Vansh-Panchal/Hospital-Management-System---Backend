@@ -10,6 +10,7 @@ import com.org.hospital_management.Appointment.repository.AppointmentRepository;
 import com.org.hospital_management.Appointment.service.AppointmentService;
 import com.org.hospital_management.doctor.entity.Doctor;
 import com.org.hospital_management.doctor.repository.DoctorRepository;
+import com.org.hospital_management.exception.AppointmentAlreadyExistsException;
 import com.org.hospital_management.exception.ResourceNotFoundException;
 import com.org.hospital_management.patient.entity.Patient;
 import com.org.hospital_management.patient.repository.PatientRepository;
@@ -49,13 +50,13 @@ public class AppointmentServiceImpl implements AppointmentService {
         );
         if(alreadyBooked)
         {
-            throw new IllegalArgumentException("Doctor already has appointment at this time");
+            throw new AppointmentAlreadyExistsException("Doctor already has appointment at this time");
         }
 
         Appointment appointment = AppointmentMapper.toEntity(request);
         appointment.setPatient(patient);
         appointment.setDoctor(doctor);
-        appointment.setStatus(AppointmentStatus.PENDING);
+        appointment.setAppointmentStatus(AppointmentStatus.PENDING);
         Appointment savedAppointment = appointmentRepository.save(appointment);
         return  AppointmentMapper.toResponse(savedAppointment);
 
@@ -124,23 +125,23 @@ public class AppointmentServiceImpl implements AppointmentService {
 
         boolean sameAppointment =
                 appointment.getDoctor().getId().equals(request.getDoctorId())
-                        && appointment.getDate().equals(request.getAppointmentDate())
-                        && appointment.getTime().equals(request.getAppointmentTime());
+                        && appointment.getAppointmentDate().equals(request.getAppointmentDate())
+                        && appointment.getAppointmentTime().equals(request.getAppointmentTime());
 
         if (alreadyBooked && !sameAppointment) {
-            throw new IllegalArgumentException(
+            throw new AppointmentAlreadyExistsException(
                     "Doctor already has another appointment at this time.");
         }
 
-        appointment.setDate(request.getAppointmentDate());
-        appointment.setTime(request.getAppointmentTime());
+        appointment.setAppointmentDate(request.getAppointmentDate());
+        appointment.setAppointmentTime(request.getAppointmentTime());
         appointment.setReason(request.getReason());
         appointment.setNotes(request.getNotes());
 
         appointment.setPatient(patient);
         appointment.setDoctor(doctor);
 
-        appointment.setStatus(request.getAppointmentStatus());
+        appointment.setAppointmentStatus(request.getAppointmentStatus());
 
         Appointment updated = appointmentRepository.save(appointment);
 

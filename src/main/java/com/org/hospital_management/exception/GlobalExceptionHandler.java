@@ -114,4 +114,28 @@ public class GlobalExceptionHandler {
                 request),
                 HttpStatus.CONFLICT);
     }
+    @ExceptionHandler(AppointmentAlreadyExistsException.class)
+    public ResponseEntity<ErrorResponse> handleAppointmentAlreadyExists(
+            AppointmentAlreadyExistsException ex,
+            HttpServletRequest request
+    )
+    {
+        return new ResponseEntity<>(buildErrorResponse(
+                HttpStatus.CONFLICT,
+                ex.getMessage(),
+                request),
+                HttpStatus.CONFLICT);
+    }
+    @ExceptionHandler(PrescriptionAlreadyExistsException.class)
+    public ResponseEntity<ErrorResponse> handlePrescriptionAlreadyExists(
+            PrescriptionAlreadyExistsException ex,
+            HttpServletRequest request
+    )
+    {
+        return new ResponseEntity<>(buildErrorResponse(
+                HttpStatus.CONFLICT,
+                ex.getMessage(),
+                request),
+                HttpStatus.CONFLICT);
+    }
 }

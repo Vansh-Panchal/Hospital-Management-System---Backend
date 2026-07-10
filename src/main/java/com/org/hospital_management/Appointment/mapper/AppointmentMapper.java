@@ -14,8 +14,8 @@ public class AppointmentMapper {
     public static Appointment toEntity(AppointmentRequest request)
     {
         Appointment appointment = new Appointment();
-        appointment.setDate(request.getAppointmentDate());
-        appointment.setTime(request.getAppointmentTime());
+        appointment.setAppointmentDate(request.getAppointmentDate());
+        appointment.setAppointmentTime(request.getAppointmentTime());
         appointment.setReason(request.getReason());
         appointment.setNotes(request.getNotes());
         return appointment;
@@ -25,11 +25,11 @@ public class AppointmentMapper {
     {
         AppointmentResponse response = new AppointmentResponse();
         response.setId(appointment.getId());
-        response.setAppointmentDate(appointment.getDate());
-        response.setAppointmentTime(appointment.getTime());
+        response.setAppointmentDate(appointment.getAppointmentDate());
+        response.setAppointmentTime(appointment.getAppointmentTime());
         response.setReason(appointment.getReason());
         response.setNotes(appointment.getNotes());
-        response.setStatus(appointment.getStatus());
+        response.setStatus(appointment.getAppointmentStatus());
         if(appointment.getPatient() != null)
         {
             response.setPatientId(appointment.getPatient().getId());
@@ -49,8 +49,8 @@ public class AppointmentMapper {
             Appointment appointment,
             AppointmentRequest request)
     {
-        appointment.setDate(request.getAppointmentDate());
-        appointment.setTime(request.getAppointmentTime());
+        appointment.setAppointmentDate(request.getAppointmentDate());
+        appointment.setAppointmentTime(request.getAppointmentTime());
         appointment.setReason(request.getReason());
         appointment.setNotes(request.getNotes());
 
