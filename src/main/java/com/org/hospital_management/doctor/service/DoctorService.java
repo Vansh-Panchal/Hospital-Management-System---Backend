@@ -21,6 +21,12 @@ public interface DoctorService {
         String sortBy,
         String direction);
 
+    Page<DoctorResponse> getAllDoctors(
+            int page,
+            int size,
+            String sortBy,
+            String direction);
+
     DoctorResponse updateDoctor(Long id, DoctorRequest request);
 
     void deleteDoctor(Long id);

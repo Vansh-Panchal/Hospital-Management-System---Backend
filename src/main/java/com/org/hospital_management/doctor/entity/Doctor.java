@@ -2,6 +2,7 @@ package com.org.hospital_management.doctor.entity;
 
 import com.org.hospital_management.Appointment.entity.Appointment;
 import com.org.hospital_management.Department.entity.Department;
+import com.org.hospital_management.auth.entity.User;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
@@ -9,18 +10,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "doctor")
+@Table(name = "doctors")
 public class Doctor {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(nullable = false)
-    private String firstName;
-    @Column(nullable = false)
-    private String lastName;
-    @Column(nullable = false, unique = true)
-    private String email;
     @Column(nullable = false, unique = true)
     private String phone;
     @Column(nullable = false)
@@ -31,6 +26,9 @@ public class Doctor {
     private Integer experience;
     @Column(nullable = false)
     private Double consultantFees;
+    @OneToOne
+    @JoinColumn(name = "user_id",nullable = false,unique = true)
+    private User user;
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "department_id",nullable = false)
     private Department department;
@@ -46,6 +44,8 @@ public class Doctor {
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
+
+
     @PrePersist
     public void prePersist()
     {
@@ -61,23 +61,6 @@ public class Doctor {
     public Doctor() {
     }
 
-    public Doctor(Long id, String firstName, String lastName, String email, String phone,
-                  String specialization, String qualification, Integer experience,
-                  Double consultantFees, boolean avaliable, LocalDateTime createdAt,
-                  LocalDateTime updatedAt) {
-        this.id = id;
-        this.firstName = firstName;
-        this.lastName = lastName;
-        this.email = email;
-        this.phone = phone;
-        this.specialization = specialization;
-        this.qualification = qualification;
-        this.experience = experience;
-        this.consultantFees = consultantFees;
-        this.avaliable = avaliable;
-        this.createdAt = createdAt;
-        this.updatedAt = updatedAt;
-    }
 
     public Long getId() {
         return id;
@@ -85,30 +68,6 @@ public class Doctor {
 
     public void setId(Long id) {
         this.id = id;
-    }
-
-    public String getFirstName() {
-        return firstName;
-    }
-
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
-
-    public String getLastName() {
-        return lastName;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
     }
 
     public String getPhone() {
@@ -183,4 +142,21 @@ public class Doctor {
     public void setUpdatedAt(LocalDateTime updatedAt) {
         this.updatedAt = updatedAt;
     }
+
+    public User getUser() {
+        return user;
+    }
+
+    public void setUser(User user) {
+        this.user = user;
+    }
+
+    public List<Appointment> getAppointments() {
+        return appointments;
+    }
+
+    public void setAppointments(List<Appointment> appointments) {
+        this.appointments = appointments;
+    }
+
 }

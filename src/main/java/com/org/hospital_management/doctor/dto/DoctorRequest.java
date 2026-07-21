@@ -3,9 +3,8 @@ package com.org.hospital_management.doctor.dto;
 import jakarta.validation.constraints.*;
 
 public class DoctorRequest {
-    @NotBlank(message = "First Name is required")
-    private String firstName;
-    private String lastName;
+    @NotBlank(message = "Name is required")
+    private String name;
     @NotBlank(message = "Email is required")
     @Email(message = "Invalid Email")
     private String email;
@@ -25,20 +24,20 @@ public class DoctorRequest {
     private Long departmentId;
     private Boolean available;
 
-    public String getFirstName() {
-        return firstName;
+    public String getName() {
+        return name;
     }
 
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public String getLastName() {
-        return lastName;
+    public Boolean getAvailable() {
+        return available;
     }
 
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
+    public void setAvailable(Boolean available) {
+        this.available = available;
     }
 
     public String getEmail() {

@@ -39,8 +39,7 @@ public class AppointmentMapper {
         if(appointment.getDoctor() != null)
         {
             response.setDoctorId(appointment.getDoctor().getId());
-            response.setDoctorName(appointment.getDoctor().getFirstName() + " "
-                    + appointment.getDoctor().getLastName());
+            response.setDoctorName(appointment.getDoctor().getUser().getName());
         }
         return response;
     }

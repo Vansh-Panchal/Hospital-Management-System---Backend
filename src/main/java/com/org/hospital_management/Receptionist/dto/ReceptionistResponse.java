@@ -1,5 +1,8 @@
 package com.org.hospital_management.Receptionist.dto;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+
 public class ReceptionistResponse {
 
     private Long id;
@@ -9,7 +12,7 @@ public class ReceptionistResponse {
     private String email;
     private String address;
     private String phone;
-    private String joiningDate;
+    private LocalDate joiningDate;
 
     public Long getId() {
         return id;
@@ -59,11 +62,11 @@ public class ReceptionistResponse {
         this.phone = phone;
     }
 
-    public String getJoiningDate() {
+    public LocalDate getJoiningDate() {
         return joiningDate;
     }
 
-    public void setJoiningDate(String joiningDate) {
+    public void setJoiningDate(LocalDate joiningDate) {
         this.joiningDate = joiningDate;
     }
 }

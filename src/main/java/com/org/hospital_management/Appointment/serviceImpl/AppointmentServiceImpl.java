@@ -86,7 +86,7 @@ public class AppointmentServiceImpl implements AppointmentService {
         }
         else if(doctor != null && !doctor.isBlank())
         {
-            appointments = appointmentRepository.findByDoctor_FirstNameContainingIgnoreCase(doctor, pageable);
+            appointments = appointmentRepository.findByDoctor_User_NameContainingIgnoreCase(doctor, pageable);
         }
         else if(status != null){
             appointments = appointmentRepository.findByAppointmentStatus(status,pageable);

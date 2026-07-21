@@ -57,7 +57,7 @@ public class Receptionist {
         this.address = address;
     }
 
-    public String getJoiningDate() {
+    public LocalDate getJoiningDate() {
         return joiningDate;
     }
 
