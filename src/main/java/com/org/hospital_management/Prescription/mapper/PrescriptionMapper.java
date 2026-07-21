@@ -11,45 +11,70 @@ public class PrescriptionMapper {
     public PrescriptionMapper() {
     }
 
-    public static Prescription toEntity(PrescriptionRequest request)
-    {
+    public static Prescription toEntity(PrescriptionRequest request) {
+
         Prescription prescription = new Prescription();
+
         prescription.setDiagnosis(request.getDiagnosis());
         prescription.setMedicines(request.getMedicines());
         prescription.setDosage(request.getDosage());
         prescription.setInstructions(request.getInstructions());
+
         return prescription;
     }
 
-    public static PrescriptionResponse toResponse(Prescription prescription)
-    {
+    public static PrescriptionResponse toResponse(Prescription prescription) {
+
         PrescriptionResponse response = new PrescriptionResponse();
+
         response.setId(prescription.getId());
         response.setDiagnosis(prescription.getDiagnosis());
         response.setMedicines(prescription.getMedicines());
         response.setDosage(prescription.getDosage());
         response.setInstruction(prescription.getInstructions());
-        if(prescription.getAppointment() != null)
-        {
-            response.setAppointmentId(prescription.getAppointment().getId());
+
+        if (prescription.getAppointment() != null) {
+
+            response.setAppointmentId(
+                    prescription.getAppointment().getId());
+
+            if (prescription.getAppointment().getPatient() != null) {
+
+                response.setPatientId(
+                        prescription.getAppointment().getPatient().getId());
+
+                response.setPatientName(
+                        prescription.getAppointment()
+                                .getPatient()
+                                .getFirstName()
+                                + " "
+                                + prescription.getAppointment()
+                                .getPatient()
+                                .getLastName());
+            }
+
+            if (prescription.getAppointment().getDoctor() != null) {
+
+                response.setDoctorId(
+                        prescription.getAppointment()
+                                .getDoctor()
+                                .getId());
+
+                response.setDoctorName(
+                        prescription.getAppointment()
+                                .getDoctor()
+                                .getUser()
+                                .getName());
+            }
         }
-        if(prescription.getAppointment().getPatient() != null)
-        {
-            response.setPatientId(prescription.getAppointment().getPatient().getId());
-            response.setPatientName(prescription.getAppointment().getPatient().getFirstName() + " " + prescription.getAppointment().getPatient().getLastName());
-        }
-        if(prescription.getAppointment().getDoctor() != null)
-        {
-            response.setDoctorId(prescription.getAppointment().getDoctor().getId());
-            response.setDctorName(prescription.getAppointment().getDoctor().getFirstName() + " " + prescription.getAppointment().getDoctor().getLastName());
-        }
+
         return response;
     }
 
     public static void updateEntity(
             Prescription prescription,
-            PrescriptionRequest request
-    ){
+            PrescriptionRequest request) {
+
         prescription.setDiagnosis(request.getDiagnosis());
         prescription.setMedicines(request.getMedicines());
         prescription.setDosage(request.getDosage());
@@ -57,14 +82,14 @@ public class PrescriptionMapper {
     }
 
     public static List<PrescriptionResponse> toResponseList(
-            List<Prescription> prescriptions
-    )
-    {
+            List<Prescription> prescriptions) {
+
         List<PrescriptionResponse> responses = new ArrayList<>();
-        for(Prescription prescription : prescriptions)
-        {
+
+        for (Prescription prescription : prescriptions) {
             responses.add(toResponse(prescription));
         }
+
         return responses;
     }
 }

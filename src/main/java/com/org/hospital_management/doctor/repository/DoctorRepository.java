@@ -9,12 +9,16 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface DoctorRepository extends JpaRepository<Doctor,Long> {
 
-    boolean existsByEmail(String email);
+
     boolean existsByPhone(String phone);
-    boolean existsByEmailAndIdNot(String email, Long id);
+
     boolean existsByPhoneAndIdNot(String phone, Long id);
 
-    Page<Doctor> findByFirstNameContainingIgnoreCase(String firstName , Pageable pageable);
+    Page<Doctor> findByUser_NameContainingIgnoreCase(String name, Pageable pageable);
+
     Page<Doctor> findBySpecializationContainingIgnoreCase(String specialization, Pageable pageable);
-    Page<Doctor> findByDepartment_DepartmentNameContainingIgnoreCase(String departmentName, Pageable pageable);
+
+    Page<Doctor> findByDepartment_DepartmentNameContainingIgnoreCase(
+            String department,
+            Pageable pageable);
 }

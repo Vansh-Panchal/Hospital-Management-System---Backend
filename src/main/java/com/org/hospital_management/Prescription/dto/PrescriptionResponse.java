@@ -11,7 +11,7 @@ public class PrescriptionResponse {
     private Long patientId;
     private String patientName;
     private Long doctorId;
-    private String dctorName;
+    private String doctorName;
 
     public PrescriptionResponse() {
     }
@@ -88,11 +88,11 @@ public class PrescriptionResponse {
         this.doctorId = doctorId;
     }
 
-    public String getDctorName() {
-        return dctorName;
+    public String getDoctorName() {
+        return doctorName;
     }
 
-    public void setDctorName(String dctorName) {
-        this.dctorName = dctorName;
+    public void setDoctorName(String doctorName) {
+        this.doctorName = doctorName;
     }
 }

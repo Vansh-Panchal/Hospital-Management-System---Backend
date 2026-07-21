@@ -1,16 +1,16 @@
 package com.org.hospital_management.auth.controller;
 
+import com.org.hospital_management.auth.dto.ChangePasswordRequest;
 import com.org.hospital_management.auth.dto.LoginRequest;
 import com.org.hospital_management.auth.dto.LoginResponse;
 import com.org.hospital_management.auth.dto.RegisterRequestDto;
 import com.org.hospital_management.auth.service.AuthenticationService;
 import com.org.hospital_management.auth.service.UserService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -40,5 +40,13 @@ public class AuthController {
         LoginResponse response = authenticationService.login(request);
 
         return ResponseEntity.ok(response);
+    }
+
+    @PutMapping("/change-password")
+    public ResponseEntity<String> changePassword(
+            @Valid @RequestBody ChangePasswordRequest request, Authentication authentication)
+    {
+        authenticationService.changePassword(request, authentication.getName());
+        return ResponseEntity.ok("Password Changed Successfully");
     }
 }

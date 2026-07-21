@@ -138,4 +138,27 @@ public class GlobalExceptionHandler {
                 request),
                 HttpStatus.CONFLICT);
     }
+    @ExceptionHandler(PasswordMismatchException.class)
+    public ResponseEntity<ErrorResponse> handlePasswordMismatch(
+            PasswordMismatchException ex,
+            HttpServletRequest request)
+    {
+        return new ResponseEntity<>(buildErrorResponse(
+                HttpStatus.BAD_REQUEST,
+                ex.getMessage(),
+                request),
+                HttpStatus.BAD_GATEWAY);
+    }
+    @ExceptionHandler(InvalidCredentialException.class)
+    public ResponseEntity<ErrorResponse> handleInvalidException(
+            InvalidCredentialException ex,
+            HttpServletRequest request)
+    {
+        return new ResponseEntity<>(buildErrorResponse(
+                HttpStatus.UNAUTHORIZED,
+                ex.getMessage(),
+                request),
+                HttpStatus.UNAUTHORIZED);
+    }
+
 }

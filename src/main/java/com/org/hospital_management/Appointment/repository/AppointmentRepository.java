@@ -17,10 +17,9 @@ public interface AppointmentRepository extends JpaRepository<Appointment, Long> 
             String patient,
             Pageable pageable);
 
-    Page<Appointment> findByDoctor_FirstNameContainingIgnoreCase(
+    Page<Appointment> findByDoctor_User_NameContainingIgnoreCase(
             String doctor,
-            Pageable pageable
-    );
+            Pageable pageable);
 
     boolean existsByDoctorIdAndAppointmentDateAndAppointmentTime(
             Long doctorTd,
