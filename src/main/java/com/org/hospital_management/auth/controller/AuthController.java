@@ -1,9 +1,6 @@
 package com.org.hospital_management.auth.controller;
 
-import com.org.hospital_management.auth.dto.ChangePasswordRequest;
-import com.org.hospital_management.auth.dto.LoginRequest;
-import com.org.hospital_management.auth.dto.LoginResponse;
-import com.org.hospital_management.auth.dto.RegisterRequestDto;
+import com.org.hospital_management.auth.dto.*;
 import com.org.hospital_management.auth.service.AuthenticationService;
 import com.org.hospital_management.auth.service.UserService;
 import jakarta.validation.Valid;
@@ -42,11 +39,31 @@ public class AuthController {
         return ResponseEntity.ok(response);
     }
 
-    @PutMapping("/change-password")
+    @PutMapping("/change_password")
     public ResponseEntity<String> changePassword(
             @Valid @RequestBody ChangePasswordRequest request, Authentication authentication)
     {
         authenticationService.changePassword(request, authentication.getName());
         return ResponseEntity.ok("Password Changed Successfully");
+    }
+
+    @PostMapping("/forgot_password")
+    public ResponseEntity<String> forgotPassword(
+            @Valid @RequestBody ForgotPasswordRequest request) {
+
+        authenticationService.forgotPassword(request);
+
+        return ResponseEntity.ok(
+                "Password reset email sent.");
+    }
+
+    @PostMapping("/reset_password")
+    public ResponseEntity<String> resetPassword(
+            @Valid @RequestBody ResetPasswordRequest request) {
+
+        authenticationService.resetPassword(request);
+
+        return ResponseEntity.ok(
+                "Password updated successfully.");
     }
 }

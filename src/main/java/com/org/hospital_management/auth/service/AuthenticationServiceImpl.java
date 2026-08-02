@@ -1,13 +1,9 @@
 package com.org.hospital_management.auth.service;
 
-import com.org.hospital_management.auth.dto.ChangePasswordRequest;
-import com.org.hospital_management.auth.dto.LoginRequest;
-import com.org.hospital_management.auth.dto.LoginResponse;
+import com.org.hospital_management.auth.dto.*;
 import com.org.hospital_management.auth.entity.User;
 import com.org.hospital_management.auth.repository.UserRepository;
-import com.org.hospital_management.exception.InvalidPasswordException;
-import com.org.hospital_management.exception.PasswordMismatchException;
-import com.org.hospital_management.exception.ResourceNotFoundException;
+import com.org.hospital_management.exception.*;
 import com.org.hospital_management.security.JwtService;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -15,6 +11,9 @@ import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
 
 
 @Service
@@ -25,15 +24,17 @@ public class AuthenticationServiceImpl implements AuthenticationService{
     private final JwtService jwtService;
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
+    private final MailService mailService;
 
     public AuthenticationServiceImpl(AuthenticationManager authenticationManager,
-             UserDetailsService userDetailsService, JwtService jwtService, UserRepository userRepository,
-             PasswordEncoder passwordEncoder) {
+            UserDetailsService userDetailsService, JwtService jwtService,
+            UserRepository userRepository, PasswordEncoder passwordEncoder, MailService mailService) {
         this.authenticationManager = authenticationManager;
         this.userDetailsService = userDetailsService;
         this.jwtService = jwtService;
         this.userRepository = userRepository;
         this.passwordEncoder = passwordEncoder;
+        this.mailService = mailService;
     }
 
     public LoginResponse login(LoginRequest request){
@@ -68,6 +69,50 @@ public class AuthenticationServiceImpl implements AuthenticationService{
             throw new InvalidPasswordException("New Password must be different from previous");
 
         user.setPassword(passwordEncoder.encode(request.getNewPassword()));
+        userRepository.save(user);
+    }
+    @Override
+    public void forgotPassword(ForgotPasswordRequest request) {
+
+        User user = userRepository.findByEmail(request.getEmail())
+                .orElseThrow(() ->
+                        new UserNotFoundException("User not found"));
+
+        String token = UUID.randomUUID().toString();
+
+        user.setResetPasswordToken(token);
+
+        user.setResetPasswordExpiry(
+                LocalDateTime.now().plusMinutes(15));
+
+        userRepository.save(user);
+
+        mailService.sendForgotPasswordEmail(
+                user.getEmail(),
+                token);
+    }
+    @Override
+    public void resetPassword(ResetPasswordRequest request) {
+
+        User user = userRepository
+                .findByResetPasswordToken(request.getToken())
+                .orElseThrow(() ->
+                        new InvalidCredentialException(
+                                "Invalid token"));
+
+        if (user.getResetPasswordExpiry().isBefore(LocalDateTime.now())) {
+
+            throw new InvalidCredentialException(
+                    "Token expired");
+        }
+
+        user.setPassword(
+                passwordEncoder.encode(request.getNewPassword()));
+
+        user.setResetPasswordToken(null);
+
+        user.setResetPasswordExpiry(null);
+
         userRepository.save(user);
     }
 }
