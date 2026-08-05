@@ -24,6 +24,10 @@ public class ResetPasswordRequest {
         return newPassword;
     }
 
+    public void setNewPassword(String newPassword) {
+        this.newPassword = newPassword;
+    }
+
     public void setEmail(String newPassword) {
         this.newPassword = newPassword;
     }
