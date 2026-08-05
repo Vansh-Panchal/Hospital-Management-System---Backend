@@ -104,7 +104,7 @@ public class GlobalExceptionHandler {
                 request),
                 HttpStatus.CONFLICT);
     }
-
+    @ExceptionHandler(DoctorAlreadyExistsException.class)
     public ResponseEntity<ErrorResponse> handleDoctorAlreadyExists(
             DoctorAlreadyExistsException ex, HttpServletRequest request)
     {
@@ -149,16 +149,6 @@ public class GlobalExceptionHandler {
                 request),
                 HttpStatus.BAD_GATEWAY);
     }
-    @ExceptionHandler(InvalidCredentialException.class)
-    public ResponseEntity<ErrorResponse> handleInvalidException(
-            InvalidCredentialException ex,
-            HttpServletRequest request)
-    {
-        return new ResponseEntity<>(buildErrorResponse(
-                HttpStatus.UNAUTHORIZED,
-                ex.getMessage(),
-                request),
-                HttpStatus.UNAUTHORIZED);
-    }
+
 
 }
