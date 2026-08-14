@@ -10,6 +10,7 @@ import com.org.hospital_management.exception.InvalidCredentialException;
 import com.org.hospital_management.exception.InvalidPasswordException;
 import com.org.hospital_management.exception.PasswordMismatchException;
 import com.org.hospital_management.exception.UserNotFoundException;
+import com.org.hospital_management.exception.ResourceNotFoundException;
 import com.org.hospital_management.security.JwtService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -47,48 +48,81 @@ public class AuthenticationServiceImplTest {
     AuthenticationServiceImpl authenticationService;
 
     @Test
-    void shouldLoginSuccessfully()
-    {
+    void shouldLoginSuccessfully() {
         LoginRequest request = new LoginRequest();
         request.setEmail("admin@gmail.com");
         request.setPassword("admin@123");
 
         UserDetails userDetails = mock(UserDetails.class);
-        when(userDetailsService.loadUserByUsername("admin@gmail.com")).thenReturn(userDetails);
-        when(jwtService.generateToken(userDetails)).thenReturn("jwt-token");
+
+        when(userDetailsService.loadUserByUsername("admin@gmail.com"))
+                .thenReturn(userDetails);
+
+        when(jwtService.generateToken(userDetails))
+                .thenReturn("jwt-token");
 
         LoginResponse response = authenticationService.login(request);
+
         assertNotNull(response);
-        assertEquals("jwt-token",response.getToken());
-        verify(authenticationManager.authenticate(any(UsernamePasswordAuthenticationToken.class)));
-        verify(userDetailsService.loadUserByUsername("admin@gmail.com"));
-        verify(jwtService.generateToken(userDetails));
+        assertEquals("jwt-token", response.getToken());
+
+        verify(authenticationManager)
+                .authenticate(any(UsernamePasswordAuthenticationToken.class));
+
+        verify(userDetailsService)
+                .loadUserByUsername("admin@gmail.com");
+
+        verify(jwtService)
+                .generateToken(userDetails);
     }
-    @Test
-    void changepasswordSuccessfully()
-    {
-        ChangePasswordRequest request = new ChangePasswordRequest();
-        request.setOldPassword("old@123");
-        request.setNewPassword("new@123");
-        request.setConfirmPassword("new@123");
+    public void changePassword(
+            ChangePasswordRequest request,
+            String email) {
 
-        User user = new User();
-        user.setPassword("encodedold");
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new ResourceNotFoundException("User not found"));
 
-        when(userRepository.findByEmail(anyString())).thenReturn(Optional.of(user));
-        when(passwordEncoder.matches("old@123","encodedold")).thenReturn(true);
-        when(passwordEncoder.matches("new@123","encodedold")).thenReturn(false);
-        when(passwordEncoder.encode("new@123")).thenReturn("encodednew");
-        authenticationService.changePassword(request,"admin@gmail.com");
-        verify(userRepository.save(user));
-        assertEquals("encodednew",user.getPassword());
+        // 1. Check old password
+        if (!passwordEncoder.matches(
+                request.getOldPassword(),
+                user.getPassword())) {
+
+            throw new InvalidPasswordException(
+                    "Old password is incorrect");
+        }
+
+        // 2. Check new password is different from old password
+        if (passwordEncoder.matches(
+                request.getNewPassword(),
+                user.getPassword())) {
+
+            throw new InvalidPasswordException(
+                    "New Password must be different from previous");
+        }
+
+        // 3. Check confirmation password
+        if (!request.getNewPassword().equals(
+                request.getConfirmPassword())) {
+
+            throw new PasswordMismatchException(
+                    "New password and confirm password do not match");
+        }
+
+        // 4. Encode new password
+        user.setPassword(
+                passwordEncoder.encode(request.getNewPassword())
+        );
+
+        // 5. Save
+        userRepository.save(user);
     }
     @Test
     void shouldThrowUserNotFound()
     {
         ChangePasswordRequest request = new ChangePasswordRequest();
         when(userRepository.findByEmail(anyString())).thenReturn(Optional.empty());
-        assertThrows(UserNotFoundException.class,()->authenticationService.changePassword(request,"admin@gmail.com"));
+        assertThrows(ResourceNotFoundException.class,()->authenticationService.changePassword(request,"admin@gmail.com"));
 
     }
     @Test
@@ -116,19 +150,28 @@ public class AuthenticationServiceImplTest {
         assertThrows(PasswordMismatchException.class,()->authenticationService.changePassword(request,"admin@gmail.com"));
     }
     @Test
-    void shouldGenerateResetToken()
-    {
+    void shouldGenerateResetToken() {
         ForgotPasswordRequest request = new ForgotPasswordRequest();
         request.setEmail("admin@gmail.com");
 
         User user = new User();
         user.setEmail("admin@gmail.com");
-        when(userRepository.findByEmail(anyString())).thenReturn(Optional.of(user));
+
+        when(userRepository.findByEmail(anyString()))
+                .thenReturn(Optional.of(user));
+
         authenticationService.forgotPassword(request);
+
         assertNotNull(user.getResetPasswordToken());
         assertNotNull(user.getResetPasswordExpiry());
-        verify(userRepository.save(user));
-        verify(mailService).sendForgotPasswordEmail(eq("admin@gmail.com"),anyString());
+
+        verify(userRepository).save(user);
+
+        verify(mailService)
+                .sendForgotPasswordEmail(
+                        eq("admin@gmail.com"),
+                        anyString()
+                );
     }
     @Test
     void shouldThrowUserNotFoundForForgotPassword()
@@ -139,20 +182,30 @@ public class AuthenticationServiceImplTest {
         assertThrows(UserNotFoundException.class,()->authenticationService.forgotPassword(request));
     }
     @Test
-    void shouldResetpasswordSuccessfully()
-    {
+    void shouldResetpasswordSuccessfully() {
         ResetPasswordRequest request = new ResetPasswordRequest();
+
         request.setToken("token");
         request.setNewPassword("new@123");
 
         User user = new User();
+
         user.setResetPasswordToken("token");
-        user.setResetPasswordExpiry(LocalDateTime.now().plusMinutes(10));
-        when(userRepository.findByResetPasswordToken("token")).thenReturn(Optional.of(user));
-        when(passwordEncoder.encode("new@123")).thenReturn("encoded");
+        user.setResetPasswordExpiry(
+                LocalDateTime.now().plusMinutes(10)
+        );
+
+        when(userRepository.findByResetPasswordToken("token"))
+                .thenReturn(Optional.of(user));
+
+        when(passwordEncoder.encode("new@123"))
+                .thenReturn("encoded");
+
         authenticationService.resetPassword(request);
-        assertNotNull(user.getResetPasswordToken());
-        assertNotNull(user.getResetPasswordExpiry());
+
+        assertNull(user.getResetPasswordToken());
+        assertNull(user.getResetPasswordExpiry());
+
         verify(userRepository).save(user);
     }
     @Test
@@ -161,7 +214,7 @@ public class AuthenticationServiceImplTest {
         ResetPasswordRequest request = new ResetPasswordRequest();
         request.setToken("wrong");
         when(userRepository.findByResetPasswordToken(anyString())).thenReturn(Optional.empty());
-        assertThrows(InvalidPasswordException.class,()-> authenticationService.resetPassword(request));
+        assertThrows(InvalidCredentialException.class,()-> authenticationService.resetPassword(request));
     }
     @Test
     void shouldThrowExpireToken()

@@ -24,7 +24,6 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import javax.swing.text.html.Option;
 import java.util.List;
 import java.util.Optional;
 
@@ -87,19 +86,28 @@ public class DoctorServiceImplTest {
     @Test
     void createDoctor_shouldCreateSuccessfully()
     {
-        when(userRepository.existsByEmail(anyString())).thenReturn(false);
-        when(departmentRepository.findById(1L)).thenReturn(Optional.of(department));
-        when(passwordEncoder.encode(anyString())).thenReturn("encodedPassword");
-        when(userRepository.save(any(User.class))).thenReturn(user);
-        when(doctorRepository.save(any(Doctor.class))).thenReturn(doctor);
+        when(userRepository.existsByEmail(anyString()))
+                .thenReturn(false);
+
+        when(departmentRepository.findById(1L))
+                .thenReturn(Optional.of(department));
+
+        when(passwordEncoder.encode(anyString()))
+                .thenReturn("encodedPassword");
+
+        when(userRepository.save(any(User.class)))
+                .thenReturn(user);
+
+        when(doctorRepository.save(any(Doctor.class)))
+                .thenReturn(doctor);
 
         DoctorResponse response = doctorService.createDoctor(request);
+
         assertNotNull(response);
-        assertEquals("Rahul",response.getName());
+        assertEquals("Rahul", response.getName());
 
-        verify(userRepository.save(any(User.class)));
-        verify(doctorRepository.save(any(Doctor.class)));
-
+        verify(userRepository).save(any(User.class));
+        verify(doctorRepository).save(any(Doctor.class));
     }
     @Test
     void createDoctor_shouldThrow_EmailAlreadyExists()
@@ -120,17 +128,25 @@ public class DoctorServiceImplTest {
     @Test
     void getDoctorById_shouldReturnDoctor()
     {
-        when(doctorRepository.findById(1L)).thenReturn(Optional.of(doctor));
-        DoctorResponse response = new DoctorResponse();
-        assertNotNull(response); // intentionally check
-        assertEquals("1L",response.getId());
-        assertEquals("Rahul",response.getName());
+        when(doctorRepository.findById(1L))
+                .thenReturn(Optional.of(doctor));
+
+        DoctorResponse response = doctorService.getDoctorById(1L);
+
+        assertNotNull(response);
+        assertEquals(1L, response.getId());
+        assertEquals("Rahul", response.getName());
     }
     @Test
     void getDoctorById_shouldThrow_DoctorNotFound()
     {
-        when(doctorRepository.findById(anyLong())).thenReturn(Optional.empty());
-        assertThrows(ResourceNotFoundException.class,()->doctorService.createDoctor(request));
+        when(doctorRepository.findById(1L))
+                .thenReturn(Optional.empty());
+
+        assertThrows(
+                ResourceNotFoundException.class,
+                () -> doctorService.getDoctorById(1L)
+        );
     }
     @Test
     void getAllDoctors_ShouldReturnAllDoctors()
@@ -229,15 +245,25 @@ public class DoctorServiceImplTest {
     @Test
     void updateDoctor_shouldUpdateSuccessfully()
     {
-        when(doctorRepository.findById(1L)).thenReturn(Optional.of(doctor));
-        when(departmentRepository.findById(1L)).thenReturn(Optional.of(department));
-        when(userRepository.existsByEmail(anyString())).thenReturn(false);
-        when(userRepository.save(any(User.class))).thenReturn(user);
-        when(doctorRepository.save(any(Doctor.class))).thenReturn(doctor);
-        DoctorResponse response = doctorService.updateDoctor(1L,request);
+        when(doctorRepository.findById(1L))
+                .thenReturn(Optional.of(doctor));
+
+        when(departmentRepository.findById(1L))
+                .thenReturn(Optional.of(department));
+
+        when(userRepository.save(any(User.class)))
+                .thenReturn(user);
+
+        when(doctorRepository.save(any(Doctor.class)))
+                .thenReturn(doctor);
+
+        DoctorResponse response =
+                doctorService.updateDoctor(1L, request);
+
         assertNotNull(response);
-        verify(userRepository.save(any(User.class)));
-        verify(doctorRepository.save(any(Doctor.class)));
+
+        verify(userRepository).save(any(User.class));
+        verify(doctorRepository).save(any(Doctor.class));
     }
     @Test
     void updateDoctor_ShouldThrow_WhenDoctorNotFound() {
