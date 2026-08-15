@@ -1,5 +1,6 @@
 package com.org.hospital_management.patient.seviceImp;
 
+import com.org.hospital_management.auth.service.MailService;
 import com.org.hospital_management.exception.EmailAlreadyExistsException;
 import com.org.hospital_management.exception.PatientAlreadyExistsException;
 import com.org.hospital_management.exception.ResourceNotFoundException;
@@ -21,9 +22,11 @@ import java.util.List;
 public class PatientServiceImpl implements PatientService {
 
     private final PatientRepository patientRepository;
+    private final MailService mailService;
 
-    public PatientServiceImpl(PatientRepository patientRepository) {
+    public PatientServiceImpl(PatientRepository patientRepository, MailService mailService) {
         this.patientRepository = patientRepository;
+        this.mailService = mailService;
     }
 
     @Override
@@ -38,6 +41,9 @@ public class PatientServiceImpl implements PatientService {
         Patient patient = patientMapper.toEntity(request);
 
         Patient savedPatient = patientRepository.save(patient);
+
+        mailService.sendWelcomeEmail(savedPatient.getEmail(),
+                savedPatient.getFirstName()+ " " +savedPatient.getLastName());
 
         return patientMapper.toResponse(savedPatient);
 

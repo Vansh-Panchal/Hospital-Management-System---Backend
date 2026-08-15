@@ -8,6 +8,7 @@ import com.org.hospital_management.Appointment.entity.AppointmentStatus;
 import com.org.hospital_management.Appointment.mapper.AppointmentMapper;
 import com.org.hospital_management.Appointment.repository.AppointmentRepository;
 import com.org.hospital_management.Appointment.service.AppointmentService;
+import com.org.hospital_management.auth.service.MailService;
 import com.org.hospital_management.doctor.entity.Doctor;
 import com.org.hospital_management.doctor.repository.DoctorRepository;
 import com.org.hospital_management.exception.AppointmentAlreadyExistsException;
@@ -28,12 +29,15 @@ public class AppointmentServiceImpl implements AppointmentService {
     private final AppointmentRepository appointmentRepository;
     private final PatientRepository patientRepository;
     private final DoctorRepository doctorRepository;
+    private final MailService mailService;
 
     public AppointmentServiceImpl(AppointmentRepository appointmentRepository,
-              PatientRepository patientRepository, DoctorRepository doctorRepository) {
+           PatientRepository patientRepository, DoctorRepository doctorRepository,
+           MailService mailService) {
         this.appointmentRepository = appointmentRepository;
         this.patientRepository = patientRepository;
         this.doctorRepository = doctorRepository;
+        this.mailService = mailService;
     }
 
     @Override
@@ -58,6 +62,12 @@ public class AppointmentServiceImpl implements AppointmentService {
         appointment.setDoctor(doctor);
         appointment.setAppointmentStatus(AppointmentStatus.PENDING);
         Appointment savedAppointment = appointmentRepository.save(appointment);
+        mailService.sendAppointmentConfirmationEmail(patient.getEmail(),
+                patient.getFirstName() + " " + patient.getLastName(),
+                doctor.getUser().getName(),
+                savedAppointment.getAppointmentDate().toString(),
+                savedAppointment.getAppointmentTime().toString()
+        );
         return  AppointmentMapper.toResponse(savedAppointment);
 
     }

@@ -8,9 +8,12 @@ import com.org.hospital_management.Prescription.entity.Prescription;
 import com.org.hospital_management.Prescription.mapper.PrescriptionMapper;
 import com.org.hospital_management.Prescription.repository.PrescriptionRepository;
 import com.org.hospital_management.Prescription.service.PrescriptionService;
+import com.org.hospital_management.auth.service.MailService;
+import com.org.hospital_management.doctor.entity.Doctor;
 import com.org.hospital_management.exception.AppointmentAlreadyExistsException;
 import com.org.hospital_management.exception.PrescriptionAlreadyExistsException;
 import com.org.hospital_management.exception.ResourceNotFoundException;
+import com.org.hospital_management.patient.entity.Patient;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -22,11 +25,14 @@ public class PrescriptionServiceImpl implements PrescriptionService {
 
     private final PrescriptionRepository prescriptionRepository;
     private final AppointmentRepository appointmentRepository;
+    private final MailService mailService;
 
     public PrescriptionServiceImpl(PrescriptionRepository prescriptionRepository,
-                                   AppointmentRepository appointmentRepository) {
+                                   AppointmentRepository appointmentRepository,
+                                   MailService mailService) {
         this.prescriptionRepository = prescriptionRepository;
         this.appointmentRepository = appointmentRepository;
+        this.mailService = mailService;
     }
 
     @Override
@@ -40,7 +46,18 @@ public class PrescriptionServiceImpl implements PrescriptionService {
         Prescription prescription = PrescriptionMapper.toEntity(request);
         prescription.setAppointment(appointment);
         Prescription saved = prescriptionRepository.save(prescription);
+        Patient patient = saved.getAppointment().getPatient();
+        Doctor doctor = saved.getAppointment().getDoctor();
+        mailService.sendPrescriptionEmail(
+            patient.getEmail(),
+           patient.getFirstName() + " " + patient.getLastName(),
+                doctor.getUser().getName(),
+                saved.getDiagnosis(),
+                saved.getMedicines(),
+                saved.getDosage(),
+                saved.getInstructions()
 
+        );
         return PrescriptionMapper.toResponse(saved);
     }
 
